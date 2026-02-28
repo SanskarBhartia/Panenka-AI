@@ -1,77 +1,128 @@
-# Panenka - Error Fixes Plan
+# Implementation Plan: Betting & Fantasy Features
 
-## ✅ Existing Features (Already Working)
-- User authentication (email/Gmail)
-- Tournament simulation
-- ML predictions (LR, RF, XGBoost)
-- RAG system with FAISS
-- Multi-player betting engine
-- Monte Carlo analysis
-- User dashboard with deposits/withdrawals
-- VIP and loyalty system
+## Phase 1: Backend - Database & Core Tables
 
-## 🔧 Error Fixes in Progress
+### 1.1 Add New Database Tables
+- `bets` - Store all betting transactions
+- `fantasy_points` - Track fantasy points per player per match
+- `parlays` - Parlay/accumulator bets
+- `parlay_legs` - Individual legs of parlays
+- `transactions` - Wallet transaction history
 
-### Fix 1: data_utils.py - Confederation Key Typo (COMPLETED)
-- **Issue**: Key `' confederation'` has leading space (should be `'confederation'`)
-- **Issue**: Key `' host': True` should be `'is_host': True`
-- **Status**: ✅ DONE - Fixed all typos and added missing teams
+### 1.2 Add New API Endpoints
 
-### Fix 2: data_utils.py - Missing Turkey Team (COMPLETED)
-- **Issue**: Turkey is referenced in GROUPS['D'] but not in TEAM_DATA
-- **Status**: ✅ DONE - Added Turkey to TEAM_DATA
+#### Betting Endpoints:
+- `GET /api/matches/:id/odds` - Get all bet types and odds for a match
+- `POST /api/bets` - Place a bet
+- `GET /api/bets/user/:userId` - Get all user bets
+- `GET /api/bets/user/:userId/active` - Get pending bets
+- `GET /api/bets/user/:userId/history` - Get settled bets
+- `POST /api/bets/settle/:matchId` - Settle all bets for a match
+- `GET /api/bets/leaderboard` - Top bettors by profit
 
-### Fix 3: data_utils.py - Missing Ukraine Team (COMPLETED)
-- **Issue**: Ukraine is referenced in GROUPS['F'] but not in TEAM_DATA
-- **Status**: ✅ DONE - Added Ukraine to TEAM_DATA
+#### Parlay Endpoints:
+- `POST /api/parlays` - Create parlay
+- `GET /api/parlays/user/:userId` - User's parlays
+- `POST /api/parlays/settle/:matchId` - Settle parlay legs
 
-### Fix 4: data_utils.py - Missing Iraq Team (COMPLETED)
-- **Issue**: Iraq is referenced in GROUPS['I'] but not in TEAM_DATA
-- **Status**: ✅ DONE - Added Iraq to TEAM_DATA
+#### Fantasy Endpoints:
+- `GET /api/fantasy/points/:userId/:leagueId` - User's fantasy points
+- `GET /api/fantasy/leaderboard/:leagueId` - League fantasy leaderboard
+- `POST /api/fantasy/calculate/:matchId` - Calculate fantasy points
+- `GET /api/fantasy/player/:playerId/stats` - Player fantasy stats
 
-### Fix 5: data_utils.py - Missing DR Congo Team (COMPLETED)
-- **Issue**: DR Congo is referenced in GROUPS['K'] but not in TEAM_DATA
-- **Status**: ✅ DONE - Added DR Congo to TEAM_DATA
+#### Transaction Endpoints:
+- `GET /api/transactions/:userId` - Transaction history
+- `GET /api/transactions/:userId/summary` - Transaction summary
 
-### Fix 6: data_utils.py - Invalid 'pot' Value for Norway (COMPLETED)
-- **Issue**: Norway has 'pot': 4 but should be 'pot': 3 based on FIFA ranking
-- **Status**: ✅ DONE - Fixed Norway's pot value (4 → 3)
+#### Match Simulation:
+- `POST /api/simulate-all` - Simulate all scheduled matches
 
-### Fix 7: players_data.py - Truncated Belgium Team (COMPLETED)
-- **Issue**: Belgium team data ends abruptly with incomplete Romelu Lukaku entry
-- **Status**: ✅ DONE - Completed Belgium roster and added all other teams
+### 1.3 Enhance Existing Endpoints
+- Update `POST /api/simulate/:matchId` to:
+  - Generate player stats (goals, assists, cards)
+  - Calculate fantasy points
+  - Auto-settle bets and parlays
 
-### Fix 8: play.ipynb - Clean Up Truncated Content (SKIPPED)
-- **Issue**: Notebook contains truncated cell content and incomplete code
-- **Status**: ⏭️ SKIPPED - Notebook is for reference only, main code is in app.py
+## Phase 2: Frontend Store Extension
 
----
+### 2.1 Extend Zustand Store
+- Add betting state: `bets`, `parlays`, `transactions`
+- Add odds state: `currentOdds`
+- Add betting actions: `fetchOdds`, `placeBet`, `createParlay`, etc.
 
-## 🎯 Implementation Priority
-1. **High Priority**: data_utils.py - Key typos and missing teams (breaks functionality)
-2. **Medium Priority**: players_data.py - Incomplete player data
-3. **Low Priority**: play.ipynb - Notebook cleanup
+## Phase 3: New Frontend Pages
 
-## 📝 Changes Required
+### 3.1 Betting.jsx
+- Display all upcoming matches with odds
+- Match detail modal with all bet types
+- Bet slip sidebar (slide-in panel)
+- Parlay mode toggle
 
-### data_utils.py
-- [ ] Fix `' confederation'` → `'confederation'` (47 occurrences)
-- [ ] Fix `' host': True` → `'is_host': True` (3 occurrences)
-- [ ] Add Turkey team to TEAM_DATA
-- [ ] Add Ukraine team to TEAM_DATA  
-- [ ] Add Iraq team to TEAM_DATA
-- [ ] Add DR Congo team to TEAM_DATA
-- [ ] Fix Norway's pot value (4 → 3)
+### 3.2 BetHistory.jsx
+- Active bets tab
+- Settled bets tab
+- Parlays tab
+- Profit/loss summary
 
-### players_data.py
-- [ ] Complete Belgium team roster
-- [ ] Add remaining 40+ teams with full rosters
+### 3.3 Leaderboard.jsx
+- Betting leaderboard tab
+- Fantasy leaderboard tab
 
-### play.ipynb
-- [ ] Clean up truncated cells
-- [ ] Ensure all code blocks are complete
+## Phase 4: New Frontend Components
 
----
+### 4.1 BetSlip.jsx
+- Selected bets list
+- Amount input
+- Potential payout calculation
+- Place bet button
 
-*Last Updated: 2025-01-20*
+### 4.2 OddsCard.jsx
+- Glassmorphism card design
+- Odds display with color coding
+- Bet selection button
+
+### 4.3 ParlayBuilder.jsx
+- Multi-leg selection
+- Combined odds calculation
+- Parlay validation
+
+## Phase 5: Update Existing Pages
+
+### 5.1 App.jsx
+- Add routes for /betting, /bet-history, /leaderboard
+
+### 5.2 Layout.jsx
+- Add Betting and Leaderboard to navigation
+
+### 5.3 Schedule.jsx
+- Add "Bet Now" button
+- Add "Simulate All" button
+
+### 5.4 MyTeam.jsx
+- Display fantasy points per player
+- Show total fantasy points
+
+### 5.5 Profile.jsx
+- Add betting stats section
+- Add transaction history
+
+### 5.6 Home.jsx
+- Add featured matches with odds
+- Quick bet cards
+- Leaderboard preview
+
+## Implementation Order
+
+1. Backend - Database tables
+2. Backend - Odds generation logic
+3. Backend - Betting endpoints
+4. Backend - Parlay endpoints
+5. Backend - Fantasy endpoints
+6. Backend - Transaction endpoints
+7. Backend - Enhanced match simulation
+8. Frontend - Store extension
+9. Frontend - New components (BetSlip, OddsCard)
+10. Frontend - New pages (Betting, BetHistory, Leaderboard)
+11. Frontend - Update existing pages
 

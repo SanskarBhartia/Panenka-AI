@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e5;
+  --accent-green: #00ff88;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6a 50%, #009950 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Soccer field pattern */
+.field-pattern {
+  background: 
+    linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 255, 136, 0.1);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-accent-green text-dark-900 font-semibold px-6 py-3 rounded-lg;
+  @apply hover:bg-accent-green-dark transition-all duration-300;
+  @apply shadow-lg shadow-accent-green/20;
+}
+
+.btn-secondary {
+  @apply bg-dark-700 text-white font-medium px-6 py-3 rounded-lg;
+  @apply border border-gray-600 hover:border-accent-green transition-all duration-300;
+}
+
+/* Badge styles */
+.badge {
+  @apply px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-gold {
+  @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+}
+
+.badge-silver {
+  @apply bg-gray-400/20 text-gray-300 border border-gray-400/30;
+}
+
+.badge-bronze {
+  @apply bg-orange-600/20 text-orange-400 border border-orange-600/30;
+}
+
+/* Match score animation */
+@keyframes score-reveal {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.score-animate {
+  animation: score-reveal 0.5s ease-out forwards;
+}
+
+/* Countdown pulse */
+@keyframes countdown-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+}
+
+.countdown-pulse {
+  animation: countdown-pulse 2s infinite;
+}
+
+/* Position colors */
+.position-gk { @apply text-yellow-400; }
+.position-def { @apply text-blue-400; }
+.position-mid { @apply text-green-400; }
+.position-fwd { @apply text-red-400; }
+
+/* Rating colors */
+.rating-high { @apply text-accent-green; }
+.rating-mid { @apply text-yellow-400; }
+.rating-low { @apply text-gray-400; }
+
